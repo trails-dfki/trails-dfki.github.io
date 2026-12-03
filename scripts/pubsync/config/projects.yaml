@@ -1,0 +1,11 @@
+# Project tags: how to recognise each project in a paper's acknowledgments.
+# On this site only TRAILS matters: with `require_projects: [TRAILS]` in authors.yaml, the sync only
+# suggests papers whose acknowledgment / funding passage names TRAILS or one of its grant numbers.
+#
+#   <tag>:
+#     names:  [...]   exact, case-sensitive spellings in acknowledgments
+#     grants: [...]   grant numbers / funding codes (spaces are ignored)
+
+TRAILS:
+  names: [TRAILS]
+  grants: [01IW24005, 16IW24005]          # grant number changed during the project; both are used
