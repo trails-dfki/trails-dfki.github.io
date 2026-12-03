@@ -5,3 +5,9 @@
 /resources/
 public/
 assets/jsconfig.json
+
+# pubsync
+.venv/
+.env
+__pycache__/
+.hugo_build.lock

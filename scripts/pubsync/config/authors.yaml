@@ -1,0 +1,114 @@
+# Authors whose publications are synced, keyed by their folder in content/authors/.
+# Only papers with at least one of these people in the author list are considered, and (see
+# require_projects below) only those whose acknowledgments name TRAILS are suggested.
+#
+# Paste each person's profile URL (or just the id). Leave a source out if the person has no profile there.
+# Sources are queried in this order; earlier ones win when the same paper is found in several places.
+#
+#   acl:        https://aclanthology.org/people/<id>/
+#   dblp:       https://dblp.org/pid/<pid>.html
+#   scholar:    https://scholar.google.com/citations?user=<id>   (detection only: reported, never imported)
+#   semanticscholar: https://www.semanticscholar.org/author/<Name>/<id>
+#   openreview: https://openreview.net/profile?id=~First_Last1    (needs OPENREVIEW_USERNAME / _PASSWORD)
+#   orcid:      https://orcid.org/<id>
+#   arxiv:      the name as written on arXiv (disabled: name search gives false positives)
+#   aliases:    other spellings of the name, e.g. ["Tanja Baeumel"]
+#   strict_name: true = a paper only counts if it lists the full first name
+#
+# Pre-filled 2026-12-03: Hennig, Binder, Gabryszak, Harbecke copied from the DFKI-NLP site's config;
+# for the others the ACL Anthology pages were checked to exist and the Scholar URLs come from their
+# author pages. Please add ORCID / Semantic Scholar / DBLP / OpenReview URLs for them.
+
+site:                     # what differs between websites using this tool (the code is the same)
+  name: TRAILS            # news post titles: "Five papers by TRAILS authors accepted to …"
+  researchers: researchers in the TRAILS project   # "Five papers from <researchers> have been accepted …"
+  repo: trails-dfki/trails-dfki.github.io
+  branch: main            # branch the website is built from (also set in .github/workflows/pubsync*.yml)
+  folder_style: acl       # acl: anikina-etal-2025-building (ACL Anthology keys); venue: anikina-emnlp2025-building
+  require_projects: [TRAILS]   # only suggest papers whose acknowledgments name TRAILS (see projects.yaml)
+
+since: 2024               # ignore anything published before this year
+import_preprints: true    # create pages for preprints found e.g. via Semantic Scholar/ORCID (never get a news post)
+disabled_sources: [dblp, openreview, dfki, arxiv]  # dblp: bot check; openreview: needs login; arxiv: false positives
+workshops_in_main_post: true  # true: announce e.g. a workshop paper at ACL in the ACL post instead of its own post
+claude_summaries: false  # true: no Semantic Scholar TLDR -> Claude summarizes the PDF (needs the ANTHROPIC_API_KEY secret)
+
+authors:
+  aleksandra-gabryszak:
+    name: Aleksandra Gabryszak
+    acl: https://aclanthology.org/people/aleksandra-gabryszak/
+    dblp: https://dblp.org/pid/184/9005
+    scholar: https://scholar.google.de/citations?user=09e-zBgAAAAJ
+    semanticscholar: https://www.semanticscholar.org/author/Aleksandra-Gabryszak/3449621
+    openreview: https://openreview.net/profile?id=~Aleksandra_Gabryszak1
+    orcid: https://orcid.org/0009-0007-4222-4642
+
+  arne-binder:
+    name: Arne Binder
+    acl: https://aclanthology.org/people/arne-binder/
+    dblp: https://dblp.org/pid/266/0915
+    scholar: https://scholar.google.com/citations?user=wOxN6B4AAAAJ
+    semanticscholar: https://www.semanticscholar.org/author/Arne-Binder/46323254
+    openreview: https://openreview.net/profile?id=~Arne_Binder1
+    orcid: https://orcid.org/0009-0003-4554-3711
+
+  cristina-espana:
+    name: Cristina España-Bonet
+    aliases: [Cristina España i Bonet, Cristina Espana-Bonet]
+    acl: https://aclanthology.org/people/cristina-espana-bonet/
+
+  daniil-gurgurov:
+    name: Daniil Gurgurov
+    acl: https://aclanthology.org/people/daniil-gurgurov/
+
+  david-harbecke:
+    name: David Harbecke
+    acl: https://aclanthology.org/people/david-harbecke/unverified/
+    dblp: https://dblp.org/pid/225/4734
+    scholar: https://scholar.google.com/citations?user=km2yuA4AAAAJ
+    semanticscholar: https://www.semanticscholar.org/author/David-Harbecke/51218037
+    openreview: https://openreview.net/profile?id=~David_Harbecke1
+
+  guenter-neumann:
+    name: Günter Neumann
+    aliases: [Guenter Neumann]
+    acl: https://aclanthology.org/people/gunter-neumann/
+    scholar: https://scholar.google.com/citations?user=42gs8NAAAAAJ
+
+  josef-van-genabith:
+    name: Josef van Genabith
+    acl: https://aclanthology.org/people/josef-van-genabith/
+    scholar: https://scholar.google.com/citations?user=rl8S6a8AAAAJ
+
+  leonhard-hennig:
+    name: Leonhard Hennig
+    acl: https://aclanthology.org/people/leonhard-hennig/
+    dblp: https://dblp.org/pid/75/5907
+    scholar: https://scholar.google.com/citations?user=V9G-FOoAAAAJ
+    semanticscholar: https://www.semanticscholar.org/author/Leonhard-Hennig/36943315
+    openreview: https://openreview.net/profile?id=~Leonhard_Hennig1
+    orcid: https://orcid.org/0000-0002-9594-2011
+
+  sebastian-moeller:
+    name: Sebastian Möller
+    aliases: [Sebastian Moeller]
+    acl: https://aclanthology.org/people/sebastian-moller/
+    scholar: https://scholar.google.de/citations?user=BC_qcg0AAAAJ
+
+  simon-ostermann:
+    name: Simon Ostermann
+    acl: https://aclanthology.org/people/simon-ostermann/
+    scholar: https://scholar.google.de/citations?user=kOHpHZsAAAAJ
+
+  tanja-baeumel:
+    name: Tanja Bäumel
+    aliases: [Tanja Baeumel]
+    acl: https://aclanthology.org/people/tanja-baeumel/
+
+  tatiana-anikina:
+    name: Tatiana Anikina
+    acl: https://aclanthology.org/people/tatiana-anikina/
+
+  yusser-al-ghussin:
+    name: Yusser Al Ghussin
+    acl: https://aclanthology.org/people/yusser-al-ghussin/
